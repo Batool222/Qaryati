@@ -1,0 +1,335 @@
+[
+  {
+    "id": "table.VillageRelationship",
+    "label": "Create table \"VillageRelationship\"",
+    "summary": "Creates table \"VillageRelationship\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"VillageRelationship\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"VillageRelationship\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"VillageRelationship\"",
+        "sql": "CREATE TABLE \"public\".\"VillageRelationship\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"fromVillageId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"toVillageId\" int4 NOT NULL,\n  \"type\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"VillageRelationship\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"VillageRelationship\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "setDefault.User.role",
+    "label": "Set default on \"User\".\"role\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "role",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"role\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "role"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"role\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"role\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ALTER COLUMN \"role\" SET DEFAULT 'VIEWER'"
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "unique.VillageRelationship.VillageRelationship_fromVillageId_toVillageId_type_key",
+    "label": "Add unique constraint on \"VillageRelationship\" (fromVillageId, toVillageId, type)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "VillageRelationship_fromVillageId_toVillageId_type_key",
+        "table": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"VillageRelationship_fromVillageId_toVillageId_type_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VillageRelationship_fromVillageId_toVillageId_type_key",
+          "public",
+          "\"public\".\"VillageRelationship\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"VillageRelationship_fromVillageId_toVillageId_type_key\" on \"VillageRelationship\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"VillageRelationship_fromVillageId_toVillageId_type_key\"",
+        "sql": "ALTER TABLE \"public\".\"VillageRelationship\" ADD CONSTRAINT \"VillageRelationship_fromVillageId_toVillageId_type_key\" UNIQUE (\"fromVillageId\", \"toVillageId\", \"type\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"VillageRelationship_fromVillageId_toVillageId_type_key\" exists on (fromVillageId, toVillageId, type)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "VillageRelationship_fromVillageId_toVillageId_type_key",
+          "public",
+          "\"public\".\"VillageRelationship\"",
+          "u",
+          "[\"fromVillageId\",\"toVillageId\",\"type\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VillageRelationship.VillageRelationship_fromVillageId_idx_6ab3e88a",
+    "label": "Create index \"VillageRelationship_fromVillageId_idx_6ab3e88a\" on \"VillageRelationship\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VillageRelationship_fromVillageId_idx_6ab3e88a",
+        "table": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VillageRelationship_fromVillageId_idx_6ab3e88a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship_fromVillageId_idx_6ab3e88a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VillageRelationship_fromVillageId_idx_6ab3e88a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VillageRelationship_fromVillageId_idx_6ab3e88a\"",
+        "sql": "CREATE INDEX \"VillageRelationship_fromVillageId_idx_6ab3e88a\" ON \"public\".\"VillageRelationship\" (\"fromVillageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VillageRelationship_fromVillageId_idx_6ab3e88a\" exists on \"VillageRelationship\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship_fromVillageId_idx_6ab3e88a\"",
+          "i",
+          "I",
+          "\"public\".\"VillageRelationship\"",
+          "btree",
+          "[\"fromVillageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VillageRelationship.VillageRelationship_toVillageId_idx_883bcd9a",
+    "label": "Create index \"VillageRelationship_toVillageId_idx_883bcd9a\" on \"VillageRelationship\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VillageRelationship_toVillageId_idx_883bcd9a",
+        "table": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VillageRelationship_toVillageId_idx_883bcd9a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship_toVillageId_idx_883bcd9a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VillageRelationship_toVillageId_idx_883bcd9a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VillageRelationship_toVillageId_idx_883bcd9a\"",
+        "sql": "CREATE INDEX \"VillageRelationship_toVillageId_idx_883bcd9a\" ON \"public\".\"VillageRelationship\" (\"toVillageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VillageRelationship_toVillageId_idx_883bcd9a\" exists on \"VillageRelationship\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageRelationship_toVillageId_idx_883bcd9a\"",
+          "i",
+          "I",
+          "\"public\".\"VillageRelationship\"",
+          "btree",
+          "[\"toVillageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VillageRelationship.VillageRelationship_fromVillageId_fkey",
+    "label": "Add foreign key \"VillageRelationship_fromVillageId_fkey\" on \"VillageRelationship\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VillageRelationship_fromVillageId_fkey",
+        "table": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VillageRelationship_fromVillageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VillageRelationship_fromVillageId_fkey",
+          "public",
+          "\"public\".\"VillageRelationship\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VillageRelationship_fromVillageId_fkey\" on \"VillageRelationship\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VillageRelationship_fromVillageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VillageRelationship\"\nADD CONSTRAINT \"VillageRelationship_fromVillageId_fkey\"\nFOREIGN KEY (\"fromVillageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VillageRelationship_fromVillageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VillageRelationship_fromVillageId_fkey",
+          "public",
+          "\"public\".\"VillageRelationship\"",
+          "f",
+          "[\"fromVillageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VillageRelationship.VillageRelationship_toVillageId_fkey",
+    "label": "Add foreign key \"VillageRelationship_toVillageId_fkey\" on \"VillageRelationship\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VillageRelationship_toVillageId_fkey",
+        "table": "VillageRelationship"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VillageRelationship_toVillageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VillageRelationship_toVillageId_fkey",
+          "public",
+          "\"public\".\"VillageRelationship\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VillageRelationship_toVillageId_fkey\" on \"VillageRelationship\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VillageRelationship_toVillageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VillageRelationship\"\nADD CONSTRAINT \"VillageRelationship_toVillageId_fkey\"\nFOREIGN KEY (\"toVillageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VillageRelationship_toVillageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VillageRelationship_toVillageId_fkey",
+          "public",
+          "\"public\".\"VillageRelationship\"",
+          "f",
+          "[\"toVillageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

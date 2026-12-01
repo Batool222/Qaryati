@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+errors.txt
+
+# Local secrets and backups
+.env
+.env.*
+!.env.example
+*.backup
+*.backup.prisma
+*.dump
+*.sql.gz
+*.zip

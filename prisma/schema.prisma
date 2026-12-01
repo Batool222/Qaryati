@@ -1,0 +1,194 @@
+
+ // use prisma-8
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role String @default("VIEWER")
+  createdAt    DateTime  @default(now())
+  updatedAt    temporal.UpdatedAt
+  auditLogs    AuditLog[]
+}
+
+model Village {
+  id              Int       @id @default(autoincrement())
+  nameArabic      String
+  nameEnglish     String?
+  nameOrigin      String?
+  governorate     String
+  municipality    String?
+  latitude        Float?
+  longitude       Float?
+  locationDetails String?
+  areaKm2         Float?
+  elevationMeters Float?
+  historicalOverview String?
+  verificationStatus String @default("DRAFT")
+  createdAt       DateTime  @default(now())
+  updatedAt       temporal.UpdatedAt
+
+  names             VillageName[]
+  populations       PopulationRecord[]
+  historicalEvents  HistoricalEvent[]
+  landmarks         Landmark[]
+  agriculture       Agriculture[]
+  facilities        Facility[]
+  auditLogs         AuditLog[]
+  culturalHeritage  CulturalHeritage[]
+
+  outgoingRelationships VillageRelationship[] @relation("RelationshipSource")
+  incomingRelationships VillageRelationship[] @relation("RelationshipTarget")
+
+  @@index([governorate])
+  @@index([nameArabic])
+}
+
+model VillageName {
+  id        Int     @id @default(autoincrement())
+  villageId Int
+  name      String
+  type      String
+  language  String?
+  sourceId  Int?
+
+  village   Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+  source    Source? @relation(fields: [sourceId], references: [id])
+}
+
+model Source {
+  id          Int      @id @default(autoincrement())
+  title       String
+  url         String?
+  author      String?
+  publisher   String?
+  publishedYear Int?
+  createdAt   DateTime @default(now())
+
+  villageNames    VillageName[]
+  populations     PopulationRecord[]
+  historicalEvents HistoricalEvent[]
+  landmarks       Landmark[]
+  culturalHeritage CulturalHeritage[]
+}
+
+model PopulationRecord {
+  id           Int      @id @default(autoincrement())
+  villageId    Int
+  year         Int
+  population   Int
+  sourceId     Int?
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  village Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+  source  Source? @relation(fields: [sourceId], references: [id])
+
+  @@index([villageId, year])
+}
+
+model HistoricalEvent {
+  id          Int     @id @default(autoincrement())
+  villageId   Int
+  title       String
+  description String
+  eventYear   Int?
+  sourceId    Int?
+
+  village Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+  source  Source? @relation(fields: [sourceId], references: [id])
+}
+
+model Landmark {
+  id          Int     @id @default(autoincrement())
+  villageId   Int
+  name        String
+  type        String
+  description String?
+  latitude    Float?
+  longitude   Float?
+  sourceId    Int?
+
+  village Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+  source  Source? @relation(fields: [sourceId], references: [id])
+}
+
+model Agriculture {
+  id          Int     @id @default(autoincrement())
+  villageId   Int
+  productName String
+  category    String?
+  description String?
+
+  village Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+}
+
+model Facility {
+  id          Int     @id @default(autoincrement())
+  villageId   Int
+  name        String
+  type        String
+  description String?
+
+  village Village @relation(fields: [villageId], references: [id], onDelete: Cascade)
+}
+
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  villageId  Int?
+  action     String
+  entityType String
+  entityId   Int
+  oldValue   Jsonb?
+  newValue   Jsonb?
+  createdAt  DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id])
+  village Village? @relation(fields: [villageId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([entityType, entityId])
+}
+
+model VillageRelationship {
+  id            Int      @id @default(autoincrement())
+  fromVillageId Int
+  toVillageId   Int
+  type          String
+  description   String?
+  createdAt     DateTime @default(now())
+
+  fromVillage Village @relation("RelationshipSource", fields: [fromVillageId], references: [id], onDelete: Cascade)
+  toVillage   Village @relation("RelationshipTarget", fields: [toVillageId], references: [id], onDelete: Cascade)
+
+  @@unique([fromVillageId, toVillageId, type])
+  @@index([toVillageId])
+}
+
+model CulturalHeritage {
+  id          Int      @id @default(autoincrement())
+  villageId   Int
+  name        String
+  category    String
+  description String?
+  sourceId    Int?
+  createdAt   DateTime @default(now())
+
+  village Village @relation(
+    fields: [villageId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  source Source? @relation(
+    fields: [sourceId],
+    references: [id]
+  )
+
+  @@index([villageId, category])
+  @@index([sourceId])
+}
+

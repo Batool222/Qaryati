@@ -1,0 +1,50 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: qaryati-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: qaryati
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: qaryati_db
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - qaryati_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qaryati -d qaryati_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: qaryati-backend
+    restart: unless-stopped
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://qaryati:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/qaryati_db
+
+    ports:
+      - "3001:3000"
+    command: ["sh", "-c", "npx prisma db migrate && npm run start"]
+
+volumes:
+  qaryati_pgdata:

@@ -1,0 +1,1901 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Agriculture",
+    "label": "Create table \"Agriculture\"",
+    "summary": "Creates table \"Agriculture\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Agriculture"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Agriculture\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Agriculture\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Agriculture\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Agriculture\"",
+        "sql": "CREATE TABLE \"public\".\"Agriculture\" (\n  \"category\" text,\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"productName\" text NOT NULL,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Agriculture\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Agriculture\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Agriculture\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.AuditLog",
+    "label": "Create table \"AuditLog\"",
+    "summary": "Creates table \"AuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AuditLog\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AuditLog\"",
+        "sql": "CREATE TABLE \"public\".\"AuditLog\" (\n  \"action\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"entityId\" int4 NOT NULL,\n  \"entityType\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"newValue\" jsonb,\n  \"oldValue\" jsonb,\n  \"userId\" int4 NOT NULL,\n  \"villageId\" int4,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AuditLog\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AuditLog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Facility",
+    "label": "Create table \"Facility\"",
+    "summary": "Creates table \"Facility\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Facility"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Facility\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Facility\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Facility\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Facility\"",
+        "sql": "CREATE TABLE \"public\".\"Facility\" (\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"type\" text NOT NULL,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Facility\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Facility\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Facility\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.HistoricalEvent",
+    "label": "Create table \"HistoricalEvent\"",
+    "summary": "Creates table \"HistoricalEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "HistoricalEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"HistoricalEvent\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"HistoricalEvent\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"HistoricalEvent\"",
+        "sql": "CREATE TABLE \"public\".\"HistoricalEvent\" (\n  \"description\" text NOT NULL,\n  \"eventYear\" int4,\n  \"id\" SERIAL NOT NULL,\n  \"sourceId\" int4,\n  \"title\" text NOT NULL,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"HistoricalEvent\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"HistoricalEvent\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Landmark",
+    "label": "Create table \"Landmark\"",
+    "summary": "Creates table \"Landmark\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Landmark"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Landmark\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Landmark\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Landmark\"",
+        "sql": "CREATE TABLE \"public\".\"Landmark\" (\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"latitude\" float8,\n  \"longitude\" float8,\n  \"name\" text NOT NULL,\n  \"sourceId\" int4,\n  \"type\" text NOT NULL,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Landmark\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Landmark\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.PopulationRecord",
+    "label": "Create table \"PopulationRecord\"",
+    "summary": "Creates table \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PopulationRecord\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PopulationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PopulationRecord\"",
+        "sql": "CREATE TABLE \"public\".\"PopulationRecord\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"notes\" text,\n  \"population\" int4 NOT NULL,\n  \"sourceId\" int4,\n  \"villageId\" int4 NOT NULL,\n  \"year\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PopulationRecord\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PopulationRecord\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Source",
+    "label": "Create table \"Source\"",
+    "summary": "Creates table \"Source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Source\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Source\"",
+        "sql": "CREATE TABLE \"public\".\"Source\" (\n  \"author\" text,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"publishedYear\" int4,\n  \"publisher\" text,\n  \"title\" text NOT NULL,\n  \"url\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Source\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Source\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Source\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.User",
+    "label": "Create table \"User\"",
+    "summary": "Creates table \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"User\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"User\"",
+        "sql": "CREATE TABLE \"public\".\"User\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"passwordHash\" text NOT NULL,\n  \"role\" text DEFAULT 'EDITOR' NOT NULL,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"User\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"User\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Village",
+    "label": "Create table \"Village\"",
+    "summary": "Creates table \"Village\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Village"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Village\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Village\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Village\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Village\"",
+        "sql": "CREATE TABLE \"public\".\"Village\" (\n  \"areaKm2\" float8,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"elevationMeters\" float8,\n  \"governorate\" text NOT NULL,\n  \"historicalOverview\" text,\n  \"id\" SERIAL NOT NULL,\n  \"latitude\" float8,\n  \"locationDetails\" text,\n  \"longitude\" float8,\n  \"municipality\" text,\n  \"nameArabic\" text NOT NULL,\n  \"nameEnglish\" text,\n  \"nameOrigin\" text,\n  \"updatedAt\" timestamptz(3) NOT NULL,\n  \"verificationStatus\" text DEFAULT 'DRAFT' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Village\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Village\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Village\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.VillageName",
+    "label": "Create table \"VillageName\"",
+    "summary": "Creates table \"VillageName\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "VillageName"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"VillageName\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"VillageName\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"VillageName\"",
+        "sql": "CREATE TABLE \"public\".\"VillageName\" (\n  \"id\" SERIAL NOT NULL,\n  \"language\" text,\n  \"name\" text NOT NULL,\n  \"sourceId\" int4,\n  \"type\" text NOT NULL,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"VillageName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"VillageName\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.User.User_email_key",
+    "label": "Add unique constraint on \"User\" (email)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "User_email_key",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"User_email_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "User_email_key",
+          "public",
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"User_email_key\" on \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"User_email_key\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD CONSTRAINT \"User_email_key\" UNIQUE (\"email\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"User_email_key\" exists on (email)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "User_email_key",
+          "public",
+          "\"public\".\"User\"",
+          "u",
+          "[\"email\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Agriculture.Agriculture_villageId_idx_1a08682c",
+    "label": "Create index \"Agriculture_villageId_idx_1a08682c\" on \"Agriculture\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Agriculture_villageId_idx_1a08682c",
+        "table": "Agriculture"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Agriculture_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Agriculture_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Agriculture_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Agriculture_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"Agriculture_villageId_idx_1a08682c\" ON \"public\".\"Agriculture\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Agriculture_villageId_idx_1a08682c\" exists on \"Agriculture\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Agriculture_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"Agriculture\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AuditLog.AuditLog_userId_idx_a489d58a",
+    "label": "Create index \"AuditLog_userId_idx_a489d58a\" on \"AuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AuditLog_userId_idx_a489d58a",
+        "table": "AuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AuditLog_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog_userId_idx_a489d58a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AuditLog_userId_idx_a489d58a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AuditLog_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"AuditLog_userId_idx_a489d58a\" ON \"public\".\"AuditLog\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AuditLog_userId_idx_a489d58a\" exists on \"AuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog_userId_idx_a489d58a\"",
+          "i",
+          "I",
+          "\"public\".\"AuditLog\"",
+          "btree",
+          "[\"userId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AuditLog.AuditLog_villageId_idx_1a08682c",
+    "label": "Create index \"AuditLog_villageId_idx_1a08682c\" on \"AuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AuditLog_villageId_idx_1a08682c",
+        "table": "AuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AuditLog_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"AuditLog_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AuditLog_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"AuditLog_villageId_idx_1a08682c\" ON \"public\".\"AuditLog\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AuditLog_villageId_idx_1a08682c\" exists on \"AuditLog\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"AuditLog_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"AuditLog\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Facility.Facility_villageId_idx_1a08682c",
+    "label": "Create index \"Facility_villageId_idx_1a08682c\" on \"Facility\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Facility_villageId_idx_1a08682c",
+        "table": "Facility"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Facility_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Facility_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Facility_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Facility_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"Facility_villageId_idx_1a08682c\" ON \"public\".\"Facility\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Facility_villageId_idx_1a08682c\" exists on \"Facility\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Facility_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"Facility\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.HistoricalEvent.HistoricalEvent_sourceId_idx_d92a2571",
+    "label": "Create index \"HistoricalEvent_sourceId_idx_d92a2571\" on \"HistoricalEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "HistoricalEvent_sourceId_idx_d92a2571",
+        "table": "HistoricalEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"HistoricalEvent_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"HistoricalEvent_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"HistoricalEvent_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"HistoricalEvent_sourceId_idx_d92a2571\" ON \"public\".\"HistoricalEvent\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"HistoricalEvent_sourceId_idx_d92a2571\" exists on \"HistoricalEvent\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"HistoricalEvent\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.HistoricalEvent.HistoricalEvent_villageId_idx_1a08682c",
+    "label": "Create index \"HistoricalEvent_villageId_idx_1a08682c\" on \"HistoricalEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "HistoricalEvent_villageId_idx_1a08682c",
+        "table": "HistoricalEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"HistoricalEvent_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"HistoricalEvent_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"HistoricalEvent_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"HistoricalEvent_villageId_idx_1a08682c\" ON \"public\".\"HistoricalEvent\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"HistoricalEvent_villageId_idx_1a08682c\" exists on \"HistoricalEvent\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"HistoricalEvent_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"HistoricalEvent\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Landmark.Landmark_sourceId_idx_d92a2571",
+    "label": "Create index \"Landmark_sourceId_idx_d92a2571\" on \"Landmark\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Landmark_sourceId_idx_d92a2571",
+        "table": "Landmark"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Landmark_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Landmark_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Landmark_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"Landmark_sourceId_idx_d92a2571\" ON \"public\".\"Landmark\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Landmark_sourceId_idx_d92a2571\" exists on \"Landmark\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"Landmark\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Landmark.Landmark_villageId_idx_1a08682c",
+    "label": "Create index \"Landmark_villageId_idx_1a08682c\" on \"Landmark\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Landmark_villageId_idx_1a08682c",
+        "table": "Landmark"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Landmark_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Landmark_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Landmark_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"Landmark_villageId_idx_1a08682c\" ON \"public\".\"Landmark\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Landmark_villageId_idx_1a08682c\" exists on \"Landmark\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Landmark_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"Landmark\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.PopulationRecord.PopulationRecord_sourceId_idx_d92a2571",
+    "label": "Create index \"PopulationRecord_sourceId_idx_d92a2571\" on \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "PopulationRecord_sourceId_idx_d92a2571",
+        "table": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PopulationRecord_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PopulationRecord_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PopulationRecord_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"PopulationRecord_sourceId_idx_d92a2571\" ON \"public\".\"PopulationRecord\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PopulationRecord_sourceId_idx_d92a2571\" exists on \"PopulationRecord\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"PopulationRecord\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.PopulationRecord.PopulationRecord_villageId_idx_1a08682c",
+    "label": "Create index \"PopulationRecord_villageId_idx_1a08682c\" on \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "PopulationRecord_villageId_idx_1a08682c",
+        "table": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PopulationRecord_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PopulationRecord_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PopulationRecord_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"PopulationRecord_villageId_idx_1a08682c\" ON \"public\".\"PopulationRecord\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PopulationRecord_villageId_idx_1a08682c\" exists on \"PopulationRecord\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"PopulationRecord\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.PopulationRecord.PopulationRecord_villageId_year_idx_2d447bc4",
+    "label": "Create index \"PopulationRecord_villageId_year_idx_2d447bc4\" on \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "PopulationRecord_villageId_year_idx_2d447bc4",
+        "table": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PopulationRecord_villageId_year_idx_2d447bc4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_villageId_year_idx_2d447bc4\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PopulationRecord_villageId_year_idx_2d447bc4\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PopulationRecord_villageId_year_idx_2d447bc4\"",
+        "sql": "CREATE INDEX \"PopulationRecord_villageId_year_idx_2d447bc4\" ON \"public\".\"PopulationRecord\" (\"villageId\", \"year\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PopulationRecord_villageId_year_idx_2d447bc4\" exists on \"PopulationRecord\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"PopulationRecord_villageId_year_idx_2d447bc4\"",
+          "i",
+          "I",
+          "\"public\".\"PopulationRecord\"",
+          "btree",
+          "[\"villageId\",\"year\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Village.Village_governorate_idx_ffd81fef",
+    "label": "Create index \"Village_governorate_idx_ffd81fef\" on \"Village\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Village_governorate_idx_ffd81fef",
+        "table": "Village"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Village_governorate_idx_ffd81fef\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Village_governorate_idx_ffd81fef\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Village_governorate_idx_ffd81fef\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Village_governorate_idx_ffd81fef\"",
+        "sql": "CREATE INDEX \"Village_governorate_idx_ffd81fef\" ON \"public\".\"Village\" (\"governorate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Village_governorate_idx_ffd81fef\" exists on \"Village\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Village_governorate_idx_ffd81fef\"",
+          "i",
+          "I",
+          "\"public\".\"Village\"",
+          "btree",
+          "[\"governorate\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Village.Village_nameArabic_idx_f596ae8f",
+    "label": "Create index \"Village_nameArabic_idx_f596ae8f\" on \"Village\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Village_nameArabic_idx_f596ae8f",
+        "table": "Village"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Village_nameArabic_idx_f596ae8f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Village_nameArabic_idx_f596ae8f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Village_nameArabic_idx_f596ae8f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Village_nameArabic_idx_f596ae8f\"",
+        "sql": "CREATE INDEX \"Village_nameArabic_idx_f596ae8f\" ON \"public\".\"Village\" (\"nameArabic\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Village_nameArabic_idx_f596ae8f\" exists on \"Village\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Village_nameArabic_idx_f596ae8f\"",
+          "i",
+          "I",
+          "\"public\".\"Village\"",
+          "btree",
+          "[\"nameArabic\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VillageName.VillageName_sourceId_idx_d92a2571",
+    "label": "Create index \"VillageName_sourceId_idx_d92a2571\" on \"VillageName\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VillageName_sourceId_idx_d92a2571",
+        "table": "VillageName"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VillageName_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VillageName_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VillageName_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"VillageName_sourceId_idx_d92a2571\" ON \"public\".\"VillageName\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VillageName_sourceId_idx_d92a2571\" exists on \"VillageName\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"VillageName\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.VillageName.VillageName_villageId_idx_1a08682c",
+    "label": "Create index \"VillageName_villageId_idx_1a08682c\" on \"VillageName\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "VillageName_villageId_idx_1a08682c",
+        "table": "VillageName"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"VillageName_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"VillageName_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"VillageName_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"VillageName_villageId_idx_1a08682c\" ON \"public\".\"VillageName\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"VillageName_villageId_idx_1a08682c\" exists on \"VillageName\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"VillageName_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"VillageName\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Agriculture.Agriculture_villageId_fkey",
+    "label": "Add foreign key \"Agriculture_villageId_fkey\" on \"Agriculture\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Agriculture_villageId_fkey",
+        "table": "Agriculture"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Agriculture_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Agriculture_villageId_fkey",
+          "public",
+          "\"public\".\"Agriculture\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Agriculture_villageId_fkey\" on \"Agriculture\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Agriculture_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Agriculture\"\nADD CONSTRAINT \"Agriculture_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Agriculture_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Agriculture_villageId_fkey",
+          "public",
+          "\"public\".\"Agriculture\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.AuditLog.AuditLog_userId_fkey",
+    "label": "Add foreign key \"AuditLog_userId_fkey\" on \"AuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "AuditLog_userId_fkey",
+        "table": "AuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"AuditLog_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AuditLog_userId_fkey",
+          "public",
+          "\"public\".\"AuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"AuditLog_userId_fkey\" on \"AuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"AuditLog_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"AuditLog\"\nADD CONSTRAINT \"AuditLog_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"AuditLog_userId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "AuditLog_userId_fkey",
+          "public",
+          "\"public\".\"AuditLog\"",
+          "f",
+          "[\"userId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.AuditLog.AuditLog_villageId_fkey",
+    "label": "Add foreign key \"AuditLog_villageId_fkey\" on \"AuditLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "AuditLog_villageId_fkey",
+        "table": "AuditLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"AuditLog_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AuditLog_villageId_fkey",
+          "public",
+          "\"public\".\"AuditLog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"AuditLog_villageId_fkey\" on \"AuditLog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"AuditLog_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"AuditLog\"\nADD CONSTRAINT \"AuditLog_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"AuditLog_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "AuditLog_villageId_fkey",
+          "public",
+          "\"public\".\"AuditLog\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Facility.Facility_villageId_fkey",
+    "label": "Add foreign key \"Facility_villageId_fkey\" on \"Facility\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Facility_villageId_fkey",
+        "table": "Facility"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Facility_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Facility_villageId_fkey",
+          "public",
+          "\"public\".\"Facility\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Facility_villageId_fkey\" on \"Facility\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Facility_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Facility\"\nADD CONSTRAINT \"Facility_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Facility_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Facility_villageId_fkey",
+          "public",
+          "\"public\".\"Facility\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.HistoricalEvent.HistoricalEvent_villageId_fkey",
+    "label": "Add foreign key \"HistoricalEvent_villageId_fkey\" on \"HistoricalEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "HistoricalEvent_villageId_fkey",
+        "table": "HistoricalEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"HistoricalEvent_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "HistoricalEvent_villageId_fkey",
+          "public",
+          "\"public\".\"HistoricalEvent\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"HistoricalEvent_villageId_fkey\" on \"HistoricalEvent\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"HistoricalEvent_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"HistoricalEvent\"\nADD CONSTRAINT \"HistoricalEvent_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"HistoricalEvent_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "HistoricalEvent_villageId_fkey",
+          "public",
+          "\"public\".\"HistoricalEvent\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.HistoricalEvent.HistoricalEvent_sourceId_fkey",
+    "label": "Add foreign key \"HistoricalEvent_sourceId_fkey\" on \"HistoricalEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "HistoricalEvent_sourceId_fkey",
+        "table": "HistoricalEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"HistoricalEvent_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "HistoricalEvent_sourceId_fkey",
+          "public",
+          "\"public\".\"HistoricalEvent\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"HistoricalEvent_sourceId_fkey\" on \"HistoricalEvent\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"HistoricalEvent_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"HistoricalEvent\"\nADD CONSTRAINT \"HistoricalEvent_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"Source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"HistoricalEvent_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "HistoricalEvent_sourceId_fkey",
+          "public",
+          "\"public\".\"HistoricalEvent\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"Source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Landmark.Landmark_villageId_fkey",
+    "label": "Add foreign key \"Landmark_villageId_fkey\" on \"Landmark\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Landmark_villageId_fkey",
+        "table": "Landmark"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Landmark_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Landmark_villageId_fkey",
+          "public",
+          "\"public\".\"Landmark\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Landmark_villageId_fkey\" on \"Landmark\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Landmark_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Landmark\"\nADD CONSTRAINT \"Landmark_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Landmark_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Landmark_villageId_fkey",
+          "public",
+          "\"public\".\"Landmark\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Landmark.Landmark_sourceId_fkey",
+    "label": "Add foreign key \"Landmark_sourceId_fkey\" on \"Landmark\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Landmark_sourceId_fkey",
+        "table": "Landmark"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Landmark_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Landmark_sourceId_fkey",
+          "public",
+          "\"public\".\"Landmark\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Landmark_sourceId_fkey\" on \"Landmark\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Landmark_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Landmark\"\nADD CONSTRAINT \"Landmark_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"Source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Landmark_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Landmark_sourceId_fkey",
+          "public",
+          "\"public\".\"Landmark\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"Source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.PopulationRecord.PopulationRecord_villageId_fkey",
+    "label": "Add foreign key \"PopulationRecord_villageId_fkey\" on \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "PopulationRecord_villageId_fkey",
+        "table": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"PopulationRecord_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "PopulationRecord_villageId_fkey",
+          "public",
+          "\"public\".\"PopulationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"PopulationRecord_villageId_fkey\" on \"PopulationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"PopulationRecord_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"PopulationRecord\"\nADD CONSTRAINT \"PopulationRecord_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"PopulationRecord_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "PopulationRecord_villageId_fkey",
+          "public",
+          "\"public\".\"PopulationRecord\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.PopulationRecord.PopulationRecord_sourceId_fkey",
+    "label": "Add foreign key \"PopulationRecord_sourceId_fkey\" on \"PopulationRecord\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "PopulationRecord_sourceId_fkey",
+        "table": "PopulationRecord"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"PopulationRecord_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "PopulationRecord_sourceId_fkey",
+          "public",
+          "\"public\".\"PopulationRecord\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"PopulationRecord_sourceId_fkey\" on \"PopulationRecord\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"PopulationRecord_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"PopulationRecord\"\nADD CONSTRAINT \"PopulationRecord_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"Source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"PopulationRecord_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "PopulationRecord_sourceId_fkey",
+          "public",
+          "\"public\".\"PopulationRecord\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"Source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VillageName.VillageName_villageId_fkey",
+    "label": "Add foreign key \"VillageName_villageId_fkey\" on \"VillageName\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VillageName_villageId_fkey",
+        "table": "VillageName"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VillageName_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VillageName_villageId_fkey",
+          "public",
+          "\"public\".\"VillageName\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VillageName_villageId_fkey\" on \"VillageName\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VillageName_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VillageName\"\nADD CONSTRAINT \"VillageName_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VillageName_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VillageName_villageId_fkey",
+          "public",
+          "\"public\".\"VillageName\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.VillageName.VillageName_sourceId_fkey",
+    "label": "Add foreign key \"VillageName_sourceId_fkey\" on \"VillageName\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "VillageName_sourceId_fkey",
+        "table": "VillageName"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"VillageName_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "VillageName_sourceId_fkey",
+          "public",
+          "\"public\".\"VillageName\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"VillageName_sourceId_fkey\" on \"VillageName\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"VillageName_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"VillageName\"\nADD CONSTRAINT \"VillageName_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"Source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"VillageName_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "VillageName_sourceId_fkey",
+          "public",
+          "\"public\".\"VillageName\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"Source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

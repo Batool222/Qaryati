@@ -1,0 +1,299 @@
+[
+  {
+    "id": "table.CulturalHeritage",
+    "label": "Create table \"CulturalHeritage\"",
+    "summary": "Creates table \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"CulturalHeritage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"CulturalHeritage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"CulturalHeritage\"",
+        "sql": "CREATE TABLE \"public\".\"CulturalHeritage\" (\n  \"category\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"sourceId\" int4,\n  \"villageId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"CulturalHeritage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"CulturalHeritage\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.CulturalHeritage.CulturalHeritage_sourceId_idx_d92a2571",
+    "label": "Create index \"CulturalHeritage_sourceId_idx_d92a2571\" on \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "CulturalHeritage_sourceId_idx_d92a2571",
+        "table": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"CulturalHeritage_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"CulturalHeritage_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"CulturalHeritage_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"CulturalHeritage_sourceId_idx_d92a2571\" ON \"public\".\"CulturalHeritage\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"CulturalHeritage_sourceId_idx_d92a2571\" exists on \"CulturalHeritage\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"CulturalHeritage\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.CulturalHeritage.CulturalHeritage_villageId_category_idx_99d183c1",
+    "label": "Create index \"CulturalHeritage_villageId_category_idx_99d183c1\" on \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "CulturalHeritage_villageId_category_idx_99d183c1",
+        "table": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"CulturalHeritage_villageId_category_idx_99d183c1\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_villageId_category_idx_99d183c1\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"CulturalHeritage_villageId_category_idx_99d183c1\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"CulturalHeritage_villageId_category_idx_99d183c1\"",
+        "sql": "CREATE INDEX \"CulturalHeritage_villageId_category_idx_99d183c1\" ON \"public\".\"CulturalHeritage\" (\"villageId\", \"category\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"CulturalHeritage_villageId_category_idx_99d183c1\" exists on \"CulturalHeritage\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_villageId_category_idx_99d183c1\"",
+          "i",
+          "I",
+          "\"public\".\"CulturalHeritage\"",
+          "btree",
+          "[\"villageId\",\"category\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.CulturalHeritage.CulturalHeritage_villageId_idx_1a08682c",
+    "label": "Create index \"CulturalHeritage_villageId_idx_1a08682c\" on \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "CulturalHeritage_villageId_idx_1a08682c",
+        "table": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"CulturalHeritage_villageId_idx_1a08682c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_villageId_idx_1a08682c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"CulturalHeritage_villageId_idx_1a08682c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"CulturalHeritage_villageId_idx_1a08682c\"",
+        "sql": "CREATE INDEX \"CulturalHeritage_villageId_idx_1a08682c\" ON \"public\".\"CulturalHeritage\" (\"villageId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"CulturalHeritage_villageId_idx_1a08682c\" exists on \"CulturalHeritage\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"CulturalHeritage_villageId_idx_1a08682c\"",
+          "i",
+          "I",
+          "\"public\".\"CulturalHeritage\"",
+          "btree",
+          "[\"villageId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.CulturalHeritage.CulturalHeritage_villageId_fkey",
+    "label": "Add foreign key \"CulturalHeritage_villageId_fkey\" on \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "CulturalHeritage_villageId_fkey",
+        "table": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"CulturalHeritage_villageId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "CulturalHeritage_villageId_fkey",
+          "public",
+          "\"public\".\"CulturalHeritage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"CulturalHeritage_villageId_fkey\" on \"CulturalHeritage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"CulturalHeritage_villageId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"CulturalHeritage\"\nADD CONSTRAINT \"CulturalHeritage_villageId_fkey\"\nFOREIGN KEY (\"villageId\")\nREFERENCES \"public\".\"Village\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"CulturalHeritage_villageId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "CulturalHeritage_villageId_fkey",
+          "public",
+          "\"public\".\"CulturalHeritage\"",
+          "f",
+          "[\"villageId\"]",
+          "\"public\".\"Village\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.CulturalHeritage.CulturalHeritage_sourceId_fkey",
+    "label": "Add foreign key \"CulturalHeritage_sourceId_fkey\" on \"CulturalHeritage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "CulturalHeritage_sourceId_fkey",
+        "table": "CulturalHeritage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"CulturalHeritage_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "CulturalHeritage_sourceId_fkey",
+          "public",
+          "\"public\".\"CulturalHeritage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"CulturalHeritage_sourceId_fkey\" on \"CulturalHeritage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"CulturalHeritage_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"CulturalHeritage\"\nADD CONSTRAINT \"CulturalHeritage_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"Source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"CulturalHeritage_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "CulturalHeritage_sourceId_fkey",
+          "public",
+          "\"public\".\"CulturalHeritage\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"Source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
