@@ -1,0 +1,147 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.06898454069767443,
+            "min": 0,
+            "med": 0,
+            "max": 3.169796,
+            "p(90)": 0
+        },
+        "checks": {
+            "passes": 171,
+            "fails": 0,
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 172,
+            "rate": 8.487822591864923
+        },
+        "http_req_waiting": {
+            "min": 4.893802,
+            "med": 18.31184,
+            "max": 75.804468,
+            "p(90)": 30.082767500000003,
+            "p(95)": 38.28015829999999,
+            "avg": 21.03907840116279
+        },
+        "data_sent": {
+            "count": 64341,
+            "rate": 3175.0871708324476
+        },
+        "http_req_duration": {
+            "med": 18.524043499999998,
+            "max": 76.100164,
+            "p(90)": 30.207934899999998,
+            "p(95)": 38.49527909999999,
+            "avg": 21.245438244186047,
+            "min": 5.359761,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_blocked": {
+            "min": 0.003166,
+            "med": 0.007385,
+            "max": 8.121073,
+            "p(90)": 0.013622000000000002,
+            "p(95)": 0.019201799999999974,
+            "avg": 0.11085695348837193
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 21.338336941520467,
+            "min": 10.125112,
+            "med": 18.54386,
+            "max": 76.100164,
+            "p(90)": 30.215953,
+            "p(95)": 38.526529
+        },
+        "iterations": {
+            "count": 57,
+            "rate": 2.812824928699422
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.16036154069767442,
+            "min": 0.051642,
+            "med": 0.145238,
+            "max": 0.64068,
+            "p(90)": 0.24477390000000002,
+            "p(95)": 0.25931555
+        },
+        "data_received": {
+            "count": 76063,
+            "rate": 3753.542150029195
+        },
+        "http_req_sending": {
+            "avg": 0.045998302325581414,
+            "min": 0.009488,
+            "med": 0.0298595,
+            "max": 0.214791,
+            "p(90)": 0.09436780000000002,
+            "p(95)": 0.11667779999999991
+        },
+        "vus": {
+            "value": 3,
+            "min": 3,
+            "max": 3
+        },
+        "iteration_duration": {
+            "avg": 1065.7423795087718,
+            "min": 1037.313587,
+            "med": 1059.51888,
+            "max": 1131.362949,
+            "p(90)": 1105.8902834,
+            "p(95)": 1125.8349358
+        },
+        "vus_max": {
+            "value": 3,
+            "min": 3,
+            "max": 3
+        },
+        "http_req_failed": {
+            "passes": 1,
+            "fails": 171,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0.005813953488372093
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "CREATE successful": {
+                "name": "CREATE successful",
+                "path": "::CREATE successful",
+                "id": "dae5b12502034d42bef183df3baea0d8",
+                "passes": 57,
+                "fails": 0
+            },
+            "UPDATE successful": {
+                "id": "e817c12f36a4fa29fd43119639432d59",
+                "passes": 57,
+                "fails": 0,
+                "name": "UPDATE successful",
+                "path": "::UPDATE successful"
+            },
+            "DELETE successful": {
+                "name": "DELETE successful",
+                "path": "::DELETE successful",
+                "id": "5cc26a51e8c89f1e1be5ce6d81bd9d83",
+                "passes": 57,
+                "fails": 0
+            }
+        }
+    }
+}
